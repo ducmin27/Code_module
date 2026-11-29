@@ -13,6 +13,7 @@ module controller (
 );
     wire [1:0] flagw;
     wire       pcs, regw, memw;
+	 wire       nowrite;
 
     decoder dec(
         .op(instr[27:26]),
@@ -22,6 +23,7 @@ module controller (
         .pcs(pcs),
         .regw(regw),
         .memw(memw),
+		  .nowrite    (nowrite),
         .memtoreg(memtoreg),
         .alusrc(alusrc),
         .immsrc(immsrc),
@@ -38,6 +40,7 @@ module controller (
         .pcs(pcs),
         .regw(regw),
         .memw(memw),
+		  .nowrite  (nowrite),
         .pcsrc(pcsrc),
         .regwrite(regwrite),
         .memwrite(memwrite)

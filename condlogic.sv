@@ -4,6 +4,7 @@ module condlogic (
     input  wire [3:0] aluflags,
     input  wire [1:0] flagw,
     input  wire       pcs, regw, memw,
+    input  wire       nowrite,
     output wire       pcsrc, regwrite, memwrite
 );
     wire [1:0] flagwrite;
@@ -50,9 +51,9 @@ module condlogic (
         endcase
     end
 
-    // Chỉ cho phép ghi cờ, ghi thanh ghi, ghi bộ nhớ và nhảy PC nếu điều kiện CondEx = 1
+    // Chỉ cho phép ghi cờ, ghi thanh ghi (khi ~nowrite), ghi bộ nhớ và nhảy PC nếu CondEx = 1
     assign flagwrite = flagw & {2{condex}};
-    assign regwrite  = regw  & condex;
+    assign regwrite  = regw  & condex & ~nowrite;
     assign memwrite  = memw  & condex;
     assign pcsrc     = pcs   & condex;
 endmodule
